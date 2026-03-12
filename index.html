@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Murad | منصة دراسية عملاقة</title>
+
+    <!-- خطوط وأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Orbitron:wght@500;900&family=Tajawal:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+         :root {
+            --neon-blue: #00f3ff;
+            --neon-green: #00ff88;
+            --neon-red: #ff0055;
+            --dark-bg: #050507;
+            --glass: rgba(15, 20, 35, .75);
+            --glass-border: rgba(255, 255, 255, .1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth
+        }
+        
+        body {
+            background: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh
+        }
+        
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: .5
+        }
+        /* ---------- Login ---------- */
+        
+        #login-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: radial-gradient(circle, #0b1021 0%, #000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .login-container {
+            background: rgba(10, 15, 30, .7);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 60px rgba(0, 243, 255, .2);
+            padding: 50px;
+            border-radius: 30px;
+            width: 95%;
+            max-width: 500px;
+            text-align: center;
+            animation: zoomIn .8s ease;
+            backdrop-filter: blur(20px)
+        }
+        
+        .login-container h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, var(--neon-blue), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px
+        }
+        
+        .login-sub {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 1rem
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 25px
+        }
+        
+        .input-group i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-blue);
+            font-size: 1.3rem
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 18px 55px 18px 20px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid #333;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: .3s
+        }
+        
+        .input-group input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, .4);
+            outline: none
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 10px;
+            background: linear-gradient(45deg, #0051ff, var(--neon-blue));
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .3s
+        }
+        
+        .login-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(0, 243, 255, .6)
+        }
+        /* ---------- Dashboard ---------- */
+        
+        #app-dashboard {
+            display: none;
+            padding: 20px
+        }
+        
+        .main-header {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px)
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-blue);
+            background: url('https://via.placeholder.com/60/00f3ff/000?text=M') no-repeat center/cover
+        }
+        
+        .brand h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue)
+        }
+        
+        .stats-bar {
+            display: flex;
+            gap: 20px
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, .05);
+            padding: 10px 20px;
+            border-radius: 15px
+        }
+        
+        .ultra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px
+        }
+        
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 25px;
+            transition: .4s;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px)
+        }
+        
+        .glass-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .5)
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, .1)
+        }
+        
+        .card-title i {
+            font-size: 2rem;
+            color: var(--neon-blue)
+        }
+        
+        .card-title h3 {
+            font-size: 1.4rem;
+            font-family: 'Tajawal', sans-serif
+        }
+        /* ---------- AI Tools ---------- */
+        
+        .ai-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+        
+        .tool-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 10px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 15px;
+            text-decoration: none;
+            color: #fff;
+            transition: .3s;
+            font-size: .9rem
+        }
+        
+        .tool-btn:hover {
+            background: rgba(0, 243, 255, .15);
+            border-color: var(--neon-blue);
+            transform: scale(1.05)
+        }
+        
+        .tool-btn i {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: var(--neon-blue)
+        }
+        /* ---------- Timer ---------- */
+        
+        .timer-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            text-align: center;
+            color: var(--neon-blue);
+            margin: 10px 0;
+            text-shadow: 0 0 30px var(--neon-blue)
+        }
+        
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px
+        }
+        
+        .timer-btn {
+            padding: 12px 30px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: .3s
+        }
+        
+        .btn-start {
+            background: var(--neon-green);
+            color: #000
+        }
+        
+        .btn-start:hover {
+            box-shadow: 0 0 20px var(--neon-green)
+        }
+        
+        .btn-reset {
+            background: var(--neon-red);
+            color: #fff
+        }
+        /* ---------- Table ---------- */
+        
+        .study-table {
+            width: 100%;
+            border-collapse: collapse
+        }
+        
+        .study-table td,
+        .study-table th {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, .1)
+        }
+        
+        .study-table th {
+            color: var(--neon-blue)
+        }
+        
+        .table-ctrls {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px
+        }
+        
+        .table-ctrls button {
+            padding: 8px 12px;
+            background: var(--neon-blue);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            cursor: pointer
+        }
+        /* ---------- PDF (Categorized) ---------- */
+        
+        .pdf-upload-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px
+        }
+        
+        .pdf-upload-wrapper select {
+            padding: 10px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 8px;
+            flex: 1
+        }
+        
+        .pdf-upload-btn {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 243, 255, .1);
+            border: 2px dashed var(--neon-blue);
+            border-radius: 15px;
+            color: var(--neon-blue);
+            cursor: pointer;
+            transition: .3s;
+            margin-bottom: 15px;
+            text-align: center
+        }
+        
+        .pdf-upload-btn:hover {
+            background: rgba(0, 243, 255, .2)
+        }
+        
+        .pdf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .03);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px
+        }
+        
+        .pdf-row .subject {
+            font-size: .8rem;
+            background: rgba(0, 243, 255, .1);
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 8px
+        }
+        
+        .pdf-row a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            margin-left: 8px
+        }
+        
+        .pdf-row a.delete {
+            color: var(--neon-red)
+        }
+        
+        .pdf-row a.delete:hover {
+            text-shadow: 0 0 8px var(--neon-red)
+        }
+        /* ---------- To‑Do ---------- */
+        
+        .todo-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            margin-bottom: 15px
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255, 255, 255, .03);
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+        
+        .todo-item.done {
+            opacity: .4;
+            text-decoration: line-through
+        }
+        
+        .todo-check {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%
+        }
+        /* ---------- Notes ---------- */
+        
+        .notes-area {
+            width: 100%;
+            height: 180px;
+            background: rgba(0, 0, 0, .3);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            color: #fff;
+            resize: none;
+            outline: none
+        }
+        /* ---------- GPA ---------- */
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+        
+        .calc-input {
+            padding: 10px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff
+        }
+        
+        .calc-btn {
+            padding: 12px;
+            background: var(--neon-blue);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #000
+        }
+        
+        .gpa-result {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            text-align: center;
+            margin-top: 10px
+        }
+        /* ---------- Countdown Cards ---------- */
+        
+        .countdown-wrapper {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap
+        }
+        
+        .countdown-card {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(0, 212, 255, .1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: default;
+        }
+        
+        .countdown-card span {
+            display: block;
+            color: #fff;
+            font-size: 0.9rem;
+            margin-bottom: 5px
+        }
+        
+        .countdown-card .num {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--neon-blue)
+        }
+        /* ---------- Footer ---------- */
+        
+        .main-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: .9rem
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(.8)
+            }
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+        
+        @media(max-width:768px) {
+            .ultra-grid {
+                grid-template-columns: 1fr
+            }
+            .ai-tools {
+                grid-template-columns: 1fr 1fr
+            }
+            .timer-display {
+                font-size: 3rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- ---------- Login ---------- -->
+    <div id="login-overlay">
+        <div class="login-container animate__animated animate__zoomIn">
+            <h1>MOHAMED MURAD</h1>
+            <p class="login-sub">ID: 01103631594 | Instagram: @iph1ph</p>
+
+            <div class="input-group">
+                <i class="fas fa-user-astronaut"></i>
+                <input type="text" id="username" placeholder="اسم المستخدم (Mohamed)">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="كلمة المرور (12345678)">
+            </div>
+            <button class="login-btn" onclick="login()">دخول المنصة</button>
+        </div>
+    </div>
+
+    <!-- ---------- Dashboard ---------- -->
+    <div id="app-dashboard">
+
+        <!-- Header -->
+        <header class="main-header animate__animated animate__fadeInDown">
+            <div class="brand">
+                <div class="logo"></div>
+                <h2><span style="font-size:.6em;color:#888;">مرحباً بك</span> محمد مراد</h2>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item"><i class="far fa-clock"></i> <span id="clock">00:00</span></div>
+                <div class="stat-item"><i class="fas fa-fire" style="color:orange;"></i> <span id="day-streak">0</span> أيام</div>
+            </div>
+        </header>
+
+        <!-- Countdown Cards -->
+        <div class="countdown-wrapper">
+            <div class="countdown-card" id="may-card">
+                <span>العدّ للـ May</span>
+                <div class="num" id="may-count">--</div>
+                <small>أيام وساعات متبقية</small>
+            </div>
+            <div class="countdown-card" id="sept-card">
+                <span>العدّ للـ Sept</span>
+                <div class="num" id="sept-count">--</div>
+                <small>أيام وساعات متبقية</small>
+            </div>
+        </div>
+
+        <!-- Motivational Quote -->
+        <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.1s;">
+            <div class="card-title"><i class="fas fa-heart"></i>
+                <h3>عبارة تشجيعية</h3>
+            </div>
+            <p id="motivation" style="font-style:italic; color:#00f3ff; text-align:center;"></p>
+        </div>
+
+        <!-- Grid Layout -->
+        <div class="ultra-grid">
+
+            <!-- AI Tools -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.15s;">
+                <div class="card-title"><i class="fas fa-brain"></i>
+                    <h3>أدوات الذكاء الاصطناعي</h3>
+                </div>
+                <div class="ai-tools">
+                    <a href="https://chat.openai.com" target="_blank" class="tool-btn"><i class="fab fa-openai"></i>ChatGPT</a>
+                    <a href="https://www.wolframalpha.com" target="_blank" class="tool-btn"><i class="fas fa-square-root-alt"></i>Wolfram</a>
+                    <a href="https://www.blackbox.ai" target="_blank" class="tool-btn"><i class="fas fa-code"></i>Blackbox</a>
+                    <a href="https://gamma.app" target="_blank" class="tool-btn"><i class="fas fa-shapes"></i>Gamma AI</a>
+                    <a href="https://www.mathway.com" target="_blank" class="tool-btn"><i class="fas fa-calculator"></i>MathWay</a>
+                    <a href="https://socratic.org" target="_blank" class="tool-btn"><i class="fas fa-graduation-cap"></i>Socratic</a>
+                </div>
+            </div>
+
+            <!-- Pomodoro Timer -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.2s;">
+                <div class="card-title"><i class="fas fa-stopwatch"></i>
+                    <h3>مؤقت بومودورو</h3>
+                </div>
+                <div class="timer-display" id="timer">25:00</div>
+                <div class="timer-controls">
+                    <button class="timer-btn btn-start" id="timerBtn" onclick="toggleTimer()">Start</button>
+                    <button class="timer-btn btn-reset" onclick="resetTimer()">Reset</button>
+                </div>
+            </div>
+
+            <!-- Weekly Schedule (Editable) -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.25s;">
+                <div class="card-title"><i class="fas fa-calendar-week"></i>
+                    <h3>الجدول الأسبوعي</h3>
+                </div>
+                <table class="study-table" id="schedule-table">
+                    <tr>
+                        <th>اليوم</th>
+                        <th>المادة</th>
+                    </tr>
+                    <tr contenteditable="true">
+                        <td>الأحد</td>
+                        <td>رياضيات + فيزياء</td>
+                    </tr>
+                    <tr contenteditable="true">
+                        <td>الاثنين</td>
+                        <td>رسم هندسي</td>
+                    </tr>
+                    <tr contenteditable="true">
+                        <td>الثلاثاء</td>
+                        <td>ميكانيكا تطبيقية</td>
+                    </tr>
+                </table>
+                <div class="table-ctrls">
+                    <button onclick="addRow()">إضافة صف</button>
+                    <button onclick="removeLastRow()">حذف آخر صف</button>
+                </div>
+                <p style="font-size:.8rem;color:var(--neon-blue);margin-top:8px;">* اضغط داخل الخلايا لتعديل؛ التغييرات تُحفظ تلقائياً.</p>
+            </div>
+
+            <!-- PDF Library (Categorized) -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.3s;">
+                <div class="card-title"><i class="fas fa-file-pdf"></i>
+                    <h3>مكتبة ملفات PDF</h3>
+                </div>
+                <div class="pdf-upload-wrapper">
+                    <select id="pdf-subject">
+                        <option value="رياضيات">رياضيات</option>
+                        <option value="فيزياء">فيزياء</option>
+                        <option value="كيمياء">كيمياء</option>
+                        <option value="هندسة">هندسة</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                    <button class="pdf-upload-btn" onclick="document.getElementById('pdf-file').click()"><i class="fas fa-cloud-upload-alt"></i> رفع</button>
+                </div>
+                <input type="file" id="pdf-file" accept=".pdf" style="display:none;">
+                <div id="pdf-list"></div>
+            </div>
+
+            <!-- To‑Do List -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.35s;">
+                <div class="card-title"><i class="fas fa-tasks"></i>
+                    <h3>قائمة المهام</h3>
+                </div>
+                <input type="text" id="todo-input" class="todo-input" placeholder="أضف مهمة جديدة...">
+                <div id="todo-list"></div>
+            </div>
+
+            <!-- GPA Calculator -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.4s;">
+                <div class="card-title"><i class="fas fa-chart-line"></i>
+                    <h3>حاسبة المعدل</h3>
+                </div>
+                <div class="calc-grid">
+                    <input type="text" id="subject-name" class="calc-input" placeholder="اسم المادة">
+                    <input type="number" id="subject-grade" class="calc-input" placeholder="الدرجة (0‑100)">
+                </div>
+                <button class="calc-btn" onclick="addGrade()">إضافة</button>
+                <div class="gpa-result" id="gpa-result">المعدل: 0%</div>
+            </div>
+
+            <!-- Quick Notes -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.45s;">
+                <div class="card-title"><i class="fas fa-sticky-note"></i>
+                    <h3>ملاحظات سريعة</h3>
+                </div>
+                <textarea class="notes-area" id="quick-notes" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+            </div>
+
+            <!-- Progress Chart (ECharts) -->
+            <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay:0.5s;">
+                <div class="card-title"><i class="fas fa-chart-pie"></i>
+                    <h3>مخطط التقدم</h3>
+                </div>
+                <div id="progress-chart" style="width:100%;height:250px;"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            تم الإنشاء بواسطة <strong>Mohamed Murad</strong> | ID: 01103631594 | Instagram: <a href="https://instagram.com/iph1ph" style="color:var(--neon-blue);text-decoration:none;">@iph1ph</a>
+        </footer>
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        /* ---------- Matrix Background ---------- */
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const chars = "0101010101010101";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array.from({
+            length: columns
+        }).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(5,5,7,0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00f3ff";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+
+        /* ---------- Login ---------- */
+        function login() {
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value.trim();
+            if (u === "Mohamed" && p === "12345678") {
+                document.getElementById('login-overlay').style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById('login-overlay').style.display = "none";
+                    document.getElementById('app-dashboard').style.display = "block";
+                    initApp();
+                }, 500);
+            } else {
+                alert("بيانات الدخول غير صحيحة! اسم المستخدم: Mohamed | كلمة المرور: 12345678");
+            }
+        }
+
+        /* ---------- Init Dashboard ---------- */
+        function initApp() {
+            speak("أهلاً يا مطوري محمد مراد، منصتك جاهزة للعمل.");
+            startClock();
+            loadSchedule();
+            loadPDFs();
+            loadTodos();
+            loadNotes();
+            loadGrades();
+            initProgressChart();
+            showMotivation();
+            updateCountdowns();
+            setInterval(updateCountdowns, 60000);
+        }
+
+        /* ---------- Voice Welcome ---------- */
+        function speak(txt) {
+            const utter = new SpeechSynthesisUtterance(txt);
+            utter.lang = "ar-SA";
+            utter.rate = 0.9;
+            speechSynthesis.speak(utter);
+        }
+
+        /* ---------- Live Clock ---------- */
+        function startClock() {
+            setInterval(() => {
+                const now = new Date();
+                const h = now.getHours().toString().padStart(2, '0');
+                const m = now.getMinutes().toString().padStart(2, '0');
+                document.getElementById('clock').innerText = `${h}:${m}`;
+            }, 1000);
+        }
+
+        /* ---------- Countdown Cards ---------- */
+        function updateCountdowns() {
+            const now = new Date();
+            const may = new Date(now.getFullYear(), 4, 1); // 1 مايو
+            const sept = new Date(now.getFullYear(), 8, 1); // 1 سبتمبر
+
+            function diff(target) {
+                const ms = target - now;
+                const d = Math.max(0, Math.floor(ms / (1000 * 60 * 60 * 24)));
+                const h = Math.max(0, Math.floor((ms / (1000 * 60 * 60)) % 24));
+                return `${d} يوم ${h} س`;
+            }
+            document.getElementById('may-count').innerText = diff(may);
+            document.getElementById('sept-count').innerText = diff(sept);
+        }
+
+        /* ---------- Motivational Quotes ---------- */
+        const quotes = [
+            "النجاح لا يأتي للمتقاعسين، بل للذين يثابرون كل يوم.",
+            "المهندس هو الحالم الذي يترجم الأفكار إلى حقيقة ملموسة.",
+            "العمل الجاد هو المفتاح، والعزيمة هي القفل.",
+            "كل تجربة صعبة هي خطوة نحو إتقان أكبر."
+        ];
+
+        function showMotivation() {
+            const txt = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('motivation').innerText = `"${txt}"`;
+        }
+
+        /* ---------- Schedule (Editable Table) ---------- */
+        const scheduleTable = document.getElementById('schedule-table');
+        scheduleTable.addEventListener('input', () => {
+            localStorage.setItem('scheduleHTML', scheduleTable.innerHTML);
+        });
+
+        function loadSchedule() {
+            const saved = localStorage.getItem('scheduleHTML');
+            if (saved) scheduleTable.innerHTML = saved;
+        }
+
+        function addRow() {
+            const tr = document.createElement('tr');
+            tr.setAttribute('contenteditable', 'true');
+            tr.innerHTML = '<td>اليوم</td><td>المادة</td>';
+            scheduleTable.appendChild(tr);
+            scheduleTable.dispatchEvent(new Event('input')); // حفظ تلقائي
+        }
+
+        function removeLastRow() {
+            const rows = scheduleTable.getElementsByTagName('tr');
+            if (rows.length > 1) scheduleTable.removeChild(rows[rows.length - 1]);
+            scheduleTable.dispatchEvent(new Event('input'));
+        }
+
+        /* ---------- PDF Upload & Storage (Categorized) ---------- */
+        const pdfFileInput = document.getElementById('pdf-file');
+        const pdfSubject = document.getElementById('pdf-subject');
+        const pdfList = document.getElementById('pdf-list');
+
+        pdfFileInput.addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const subject = pdfSubject.value;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const stored = JSON.parse(localStorage.getItem('pdfFiles') || '[]');
+                stored.push({
+                    name: file.name,
+                    data: reader.result,
+                    subject
+                });
+                localStorage.setItem('pdfFiles', JSON.stringify(stored));
+                renderPDFs();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function renderPDFs() {
+            const list = JSON.parse(localStorage.getItem('pdfFiles') || '[]');
+            pdfList.innerHTML = list.map((f, index) => `
+                <div class="pdf-row" data-index="${index}">
+                    <span><i class="fas fa-file-pdf"></i> ${f.name.substring(0,25)}...</span>
+                    <span class="subject">${f.subject}</span>
+                    <a href="${f.data}" download="${f.name}">تحميل</a>
+                    <a href="#" class="delete" onclick="deletePDF(${index})"><i class="fas fa-trash"></i></a>
+                </div>
+            `).join('');
+        }
+
+        function deletePDF(index) {
+            if (!confirm('هل أنت متأكد من حذف هذا الملف؟')) return;
+            const stored = JSON.parse(localStorage.getItem('pdfFiles') || '[]');
+            stored.splice(index, 1);
+            localStorage.setItem('pdfFiles', JSON.stringify(stored));
+            renderPDFs();
+        }
+
+        function loadPDFs() {
+            renderPDFs();
+        }
+
+        /* ---------- To‑Do List ---------- */
+        const todoInput = document.getElementById('todo-input');
+        const todoList = document.getElementById('todo-list');
+        todoInput.addEventListener('keypress', e => {
+            if (e.key === "Enter" && todoInput.value.trim()) {
+                addTodo(todoInput.value.trim());
+                todoInput.value = "";
+            }
+        });
+
+        function addTodo(text) {
+            const div = document.createElement('div');
+            div.className = 'todo-item';
+            div.innerHTML = `<div class="todo-check"></div><span>${text}</span>`;
+            div.addEventListener('click', () => {
+                div.classList.toggle('done');
+                saveTodos();
+            });
+            todoList.appendChild(div);
+            saveTodos();
+        }
+
+        function saveTodos() {
+            const data = Array.from(todoList.children).map(item => ({
+                text: item.querySelector('span').innerText,
+                done: item.classList.contains('done')
+            }));
+            localStorage.setItem('todos', JSON.stringify(data));
+        }
+
+        function loadTodos() {
+            const saved = JSON.parse(localStorage.getItem('todos') || '[]');
+            saved.forEach(o => {
+                addTodo(o.text);
+                if (o.done) todoList.lastChild.classList.add('done');
+            });
+        }
+
+        /* ---------- Quick Notes ---------- */
+        const notesArea = document.getElementById('quick-notes');
+        notesArea.addEventListener('input', () => {
+            localStorage.setItem('quickNotes', notesArea.value);
+        });
+
+        function loadNotes() {
+            notesArea.value = localStorage.getItem('quickNotes') || '';
+        }
+
+        /* ---------- GPA Calculator ---------- */
+        const grades = [];
+
+        function addGrade() {
+            const name = document.getElementById('subject-name').value.trim();
+            const grade = parseFloat(document.getElementById('subject-grade').value);
+            if (name && !isNaN(grade)) {
+                grades.push({
+                    name,
+                    grade
+                });
+                document.getElementById('subject-name').value = '';
+                document.getElementById('subject-grade').value = '';
+                updateGPA();
+                saveGrades();
+            }
+        }
+
+        function updateGPA() {
+            if (grades.length === 0) {
+                document.getElementById('gpa-result').innerText = 'المعدل: 0%';
+                return;
+            }
+            const avg = grades.reduce((s, g) => s + g.grade, 0) / grades.length;
+            document.getElementById('gpa-result').innerText = `المعدل: ${avg.toFixed(2)}%`;
+        }
+
+        function saveGrades() {
+            localStorage.setItem('grades', JSON.stringify(grades));
+        }
+
+        function loadGrades() {
+            const saved = JSON.parse(localStorage.getItem('grades') || '[]');
+            saved.forEach(g => grades.push(g));
+            updateGPA();
+        }
+
+        /* ---------- Progress Chart (ECharts) ---------- */
+        function initProgressChart() {
+            const chartDom = document.getElementById('progress-chart');
+            const myChart = echarts.init(chartDom);
+            const option = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                legend: {
+                    top: '5%',
+                    left: 'center'
+                },
+                series: [{
+                    name: 'التقدم',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    label: {
+                        show: false
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: '16',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    color: ['#00f3ff', '#ff4755'],
+                    data: [{
+                        value: Math.round(Math.random() * 30 + 70),
+                        name: 'مكتمل'
+                    }, {
+                        value: Math.round(Math.random() * 30),
+                        name: 'متبقي'
+                    }]
+                }]
+            };
+            myChart.setOption(option);
+        }
+    </script>
+</body>
+
+</html>
